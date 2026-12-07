@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Skill Up Chat",
+    "slug": "skillupchat-app",
+    "scheme": "skillupchat",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0A0A0A"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "backgroundColor": "#0A0A0A",
+    "android": {},
+    "androidNavigationBar": {
+      "backgroundColor": "#0A0A0A",
+      "barStyle": "light-content"
+    }
+  }
+}
