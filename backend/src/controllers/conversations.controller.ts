@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { pool } from '../config/db';
 import { AuthRequest } from '../models/types';
 import { isMember, zodMessage } from '../lib';
-import { io, userRoom, conversationRoom } from '../sockets/chat.socket';
+import { io, userRoom } from '../sockets/chat.socket';
 
 export async function listConversations(req: AuthRequest, res: Response) {
   const me = req.user!.user_id;
@@ -111,8 +111,11 @@ export async function sendMessage(req: AuthRequest, res: Response) {
   await pool.query('UPDATE conversations SET updated_at = NOW() WHERE conversation_id = $1', [conversationId]);
 
   const message = { ...rows[0], sender_name: req.user!.full_name };
-  io?.to(conversationRoom(conversationId)).emit('message:new', message);
-  for (const id of memberIds) io?.to(userRoom(id)).emit('conversation:updated', { conversationId });
+  // Sent to each member's own room, so it arrives even if their chat screen
+  // hasn't finished joining the conversation room yet.
+  const rooms = memberIds.map(userRoom);
+  io?.to(rooms).emit('message:new', message);
+  io?.to(rooms).emit('conversation:updated', { conversationId });
 
   res.status(201).json(message);
 }
@@ -129,7 +132,8 @@ export async function markRead(req: AuthRequest, res: Response) {
     [conversationId, me]
   );
   if (rowCount) {
-    io?.to(conversationRoom(conversationId)).emit('messages:read', { conversationId, readerId: me });
+    const members = await pool.query('SELECT user_id FROM conversation_members WHERE conversation_id = $1', [conversationId]);
+    io?.to(members.rows.map((r) => userRoom(r.user_id))).emit('messages:read', { conversationId, readerId: me });
   }
   res.status(204).send();
 }

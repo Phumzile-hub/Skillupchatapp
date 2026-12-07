@@ -15,7 +15,7 @@ import { colors } from '../../constants/theme';
 export default function Register() {
   const router = useRouter();
   const { register } = useAuth();
-  const params = useLocalSearchParams<{ name?: string }>();
+  const params = useLocalSearchParams() as { name?: string };
   const [fullName, setFullName] = useState(params.name ?? '');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

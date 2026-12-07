@@ -5,6 +5,7 @@ import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { Ionicons } from '@expo/vector-icons';
 import { AuthProvider, useAuth } from '../context/AuthContext';
+import AnimatedSplash from '../components/ui/AnimatedSplash';
 
 // Pages anyone can open without being signed in.
 const PUBLIC = new Set(['', '(auth)', 'login', 'register', 'forgot-password', 'verify-email']);
@@ -20,6 +21,12 @@ function AuthGate() {
     if (!PUBLIC.has(first)) router.replace('/');
   }, [user, loading, segments]);
   return null;
+}
+
+/** Animated splash that stays until we know whether the user is signed in. */
+function Splash() {
+  const { loading } = useAuth();
+  return <AnimatedSplash ready={!loading} />;
 }
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -57,6 +64,7 @@ export default function RootLayout() {
         <Stack.Screen name="account/password" options={{ headerShown: true, title: 'Change password' }} />
         <Stack.Screen name="account/delete" options={{ headerShown: true, title: 'Delete account' }} />
       </Stack>
+      <Splash />
     </AuthProvider>
   );
 }

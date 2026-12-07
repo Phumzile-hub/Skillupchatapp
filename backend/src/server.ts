@@ -1,3 +1,8 @@
+import dns from 'dns';
+// Try IPv4 addresses first. On networks where IPv6 doesn't work, Node otherwise
+// waits for IPv6 to time out, and calls to Google (Firebase) and Brevo fail.
+dns.setDefaultResultOrder('ipv4first');
+
 import express from 'express';
 import http from 'http';
 import cors from 'cors';

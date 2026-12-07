@@ -47,24 +47,31 @@ export default function ChatScreen() {
       setMessages((prev) => prev.map((m) => (m.sender_id === user?.user_id && !m.read_at ? { ...m, read_at: now } : m)));
     };
     const onAgreement = (a: Agreement) => { if (a.conversation_id === conversationId) loadDetails(); };
-    const join = () => socket.emit('conversation:join', conversationId);
+    const loadMessages = async () => {
+      try {
+        const data: Message[] = await api.getMessages(conversationId);
+        if (active) { setMessages(data); setError(null); }
+        api.markRead(conversationId).catch(() => {});
+      } catch (e: any) {
+        if (active) setError(e.message);
+      }
+    };
+    let connectedBefore = socket.connected;
+    const join = () => {
+      socket.emit('conversation:join', conversationId);
+      // After a reconnect, fetch again so messages sent while offline appear.
+      if (connectedBefore) loadMessages();
+      connectedBefore = true;
+    };
 
     socket.on('message:new', onMessage);
     socket.on('messages:read', onRead);
     socket.on('agreement:updated', onAgreement);
     socket.on('connection:updated', loadDetails);
     socket.on('connect', join); // re-join after a reconnect
-    if (socket.connected) join();
+    if (socket.connected) socket.emit('conversation:join', conversationId);
 
-    (async () => {
-      try {
-        const data: Message[] = await api.getMessages(conversationId);
-        if (active) setMessages(data);
-        api.markRead(conversationId).catch(() => {});
-      } catch (e: any) {
-        if (active) setError(e.message);
-      }
-    })();
+    loadMessages();
     loadDetails();
 
     return () => {
@@ -108,7 +115,7 @@ export default function ChatScreen() {
   return (
     <KeyboardAvoidingView
       style={{ flex: 1, minHeight: 0 }}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={Platform.OS === 'web' ? undefined : 'padding'}
       keyboardVerticalOffset={headerHeight}
     >
       <Stack.Screen options={{ title: details?.other_user?.full_name ?? 'Chat' }} />

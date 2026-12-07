@@ -17,6 +17,8 @@ function readableError(error: unknown, fallback: string): string {
   return fallback;
 }
 
+const REQUEST_TIMEOUT_MS = 15000;
+
 async function request<T = any>(path: string, options: RequestInit = {}, requiresAuth = true): Promise<T> {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
@@ -27,14 +29,20 @@ async function request<T = any>(path: string, options: RequestInit = {}, require
     if (token) headers.Authorization = `Bearer ${token}`;
   }
 
+  // Give up after 15 seconds instead of waiting forever on a bad connection.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   let res: Response;
+  let text: string;
   try {
-    res = await fetch(`${API_URL}${path}`, { ...options, headers });
+    res = await fetch(`${API_URL}${path}`, { ...options, headers, signal: controller.signal });
+    text = await res.text();
   } catch {
-    throw new ApiError(`Can't reach the server at ${SERVER_URL}. Start the backend (double-click start.bat) and try again.`, 0);
+    throw new ApiError(`Can't reach the server at ${SERVER_URL}. Check that the computer running the app is on and on the same network, then try again.`, 0);
+  } finally {
+    clearTimeout(timer);
   }
 
-  const text = await res.text();
   let data: any = null;
   try { data = text ? JSON.parse(text) : null; } catch { /* not JSON */ }
   if (!res.ok) {

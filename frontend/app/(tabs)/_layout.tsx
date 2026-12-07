@@ -1,12 +1,12 @@
 import { Redirect, Tabs } from 'expo-router';
 import { useAuth } from '../../context/AuthContext';
 import { Ionicons } from '@expo/vector-icons';
-import { View } from 'react-native';
+import { ColorValue, View } from 'react-native';
 
-function TabIcon({ name, color, focused }: { name: any; color: string; focused: boolean }) {
+function TabIcon({ name, color, focused }: { name: any; color: ColorValue; focused: boolean }) {
   return (
     <View style={{ paddingHorizontal: 16, paddingVertical: 4, borderRadius: 14, backgroundColor: focused ? 'rgba(212,175,55,0.16)' : 'transparent' }}>
-      <Ionicons name={focused ? name : `${name}-outline`} size={22} color={color} />
+      <Ionicons name={focused ? name : `${name}-outline`} size={22} color={color as string} />
     </View>
   );
 }
@@ -21,9 +21,9 @@ export default function TabsLayout() {
 
   return (
     <Tabs
-      sceneContainerStyle={{ backgroundColor: '#0A0A0A' }}
       screenOptions={{
         headerShown: false,
+        sceneStyle: { backgroundColor: '#0A0A0A' },
         tabBarStyle: {
           backgroundColor: '#0A0A0A',
           borderTopWidth: 1,

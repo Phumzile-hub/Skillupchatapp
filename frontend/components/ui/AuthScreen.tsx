@@ -8,7 +8,7 @@ import { colors } from '../../constants/theme';
 export default function AuthScreen({ title, subtitle, children, crest = true }: { title?: string; subtitle?: ReactNode; children: ReactNode; crest?: boolean }) {
   return (
     <LuxeBackground>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'web' ? undefined : 'padding'}>
         <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
           {crest && <View style={s.crest}><Crest size={72} /></View>}
           {title && <Text style={s.title}>{title}</Text>}

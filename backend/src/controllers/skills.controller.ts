@@ -2,7 +2,7 @@ import { Response } from 'express';
 import { z } from 'zod';
 import { pool } from '../config/db';
 import { AuthRequest } from '../models/types';
-import { zodMessage } from '../lib';
+import { zodMessage, IT_CATEGORIES } from '../lib';
 
 export async function listSkills(req: AuthRequest, res: Response) {
   const q = (req.query.q as string | undefined)?.toLowerCase();
@@ -23,7 +23,7 @@ export async function listSkills(req: AuthRequest, res: Response) {
 
 const createUserSkillSchema = z.object({
   skillName: z.string().trim().min(1, 'Enter a skill name').max(120),
-  categoryName: z.string().trim().min(1, 'Enter a category').max(80),
+  categoryName: z.enum(IT_CATEGORIES, { message: 'Pick one of the IT categories' }),
   experienceYears: z.number().int().min(0).max(80),
   proficiency: z.enum(['Beginner', 'Intermediate', 'Advanced', 'Expert']),
   description: z.string().trim().max(1000).optional(),
@@ -41,7 +41,7 @@ export async function addUserSkill(req: AuthRequest, res: Response) {
     const cat = await client.query(
       `INSERT INTO skill_categories (category_name) VALUES ($1)
        ON CONFLICT (category_name) DO UPDATE SET category_name = EXCLUDED.category_name
-       RETURNING category_id`,
+       RETURNING category_id`, // only IT categories get this far (checked above)
       [categoryName]
     );
     const categoryId = cat.rows[0].category_id;

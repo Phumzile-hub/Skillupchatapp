@@ -55,13 +55,14 @@ async function loadBackendUser(fbUser: FirebaseUser, fullName?: string): Promise
 
 /**
  * Sends the verification email through our server (Brevo). Falls back to
- * Firebase's own email only when Brevo isn't set up or the server is down.
+ * Firebase's own email when Brevo isn't set up, the server is down, or the
+ * server couldn't send it (a server-side error, status 500 and up).
  */
 async function sendVerificationEmail(fbUser: FirebaseUser) {
   try {
     await api.sendVerification(await fbUser.getIdToken());
   } catch (e) {
-    if (e instanceof ApiError && (e.code === 'EMAIL_NOT_CONFIGURED' || e.status === 0)) {
+    if (e instanceof ApiError && (e.code === 'EMAIL_NOT_CONFIGURED' || e.status === 0 || e.status >= 500)) {
       await sendEmailVerification(fbUser);
       return;
     }

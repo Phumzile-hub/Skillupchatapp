@@ -9,20 +9,8 @@ import GoldCard from '../../components/ui/GoldCard';
 import Avatar from '../../components/ui/Avatar';
 import SectionTitle from '../../components/ui/SectionTitle';
 import { colors } from '../../constants/theme';
+import { IT_CATEGORIES as CATEGORIES } from '../../constants/skills';
 
-const CATEGORIES = [
-  { label: 'Programming', icon: 'code-slash' },
-  { label: 'Design', icon: 'color-palette' },
-  { label: 'Music', icon: 'musical-notes' },
-  { label: 'Languages', icon: 'language' },
-  { label: 'Business', icon: 'briefcase' },
-  { label: 'Fitness', icon: 'barbell' },
-  { label: 'Mathematics', icon: 'calculator' },
-  { label: 'Cooking', icon: 'restaurant' },
-  { label: 'Photography', icon: 'camera' },
-  { label: 'Writing', icon: 'create' },
-  { label: 'Technology', icon: 'hardware-chip' },
-] as const;
 
 export default function Home() {
   const { user } = useAuth();
@@ -60,15 +48,15 @@ export default function Home() {
 
         <GoldCard highlight style={s.hero}>
           <Text style={s.heroKicker}>SKILL UP TODAY</Text>
-          <Text style={s.heroTitle}>Find someone who can teach you anything.</Text>
+          <Text style={s.heroTitle}>Learn IT skills from people who use them every day.</Text>
           <TouchableOpacity style={s.heroBtn} onPress={() => router.push('/(tabs)/discover')}>
             <Ionicons name="search" size={16} color={colors.gold} />
-            <Text style={s.heroBtnText}>Browse skills</Text>
+            <Text style={s.heroBtnText}>Browse IT skills</Text>
           </TouchableOpacity>
           <Ionicons name="school" size={110} color="rgba(10,10,10,0.12)" style={s.heroIcon} />
         </GoldCard>
 
-        <SectionTitle title="Categories" />
+        <SectionTitle title="IT categories" />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingBottom: 6 }}>
           {CATEGORIES.map((c) => (
             <TouchableOpacity key={c.label} style={s.cat} onPress={() => router.push({ pathname: '/(tabs)/discover', params: { category: c.label } })}>

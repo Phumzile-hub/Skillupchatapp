@@ -96,7 +96,4 @@ CREATE TABLE IF NOT EXISTS reviews (
   UNIQUE (agreement_id, reviewer_id)
 );
 
-INSERT INTO skill_categories (category_name) VALUES
-  ('Programming'), ('Languages'), ('Music'), ('Design'),
-  ('Mathematics'), ('Business'), ('Fitness')
-ON CONFLICT DO NOTHING;
+-- Skill categories are added in 002_it_only.sql (IT skills only).

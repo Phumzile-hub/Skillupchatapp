@@ -3,6 +3,7 @@ import { Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, View } from 
 import { notify } from '../../services/dialog';
 import { useRouter } from 'expo-router';
 import { api } from '../../services/api';
+import { IT_CATEGORIES } from '../../constants/skills';
 
 export default function AddSkill() {
   const router = useRouter();
@@ -15,7 +16,7 @@ export default function AddSkill() {
   const [busy, setBusy] = useState(false);
 
   const onSubmit = async () => {
-    if (!skillName.trim() || !categoryName.trim()) return notify('Missing details', 'Enter a skill name and a category.');
+    if (!skillName.trim() || !categoryName.trim()) return notify('Missing details', 'Enter a skill name and pick a category.');
     setBusy(true);
     try {
       await api.addMySkill({
@@ -31,9 +32,15 @@ export default function AddSkill() {
   return (
     <ScrollView style={s.container} contentContainerStyle={{ padding: 16 }}>
       <Text style={s.label}>Skill name</Text>
-      <TextInput placeholderTextColor="#7A766B" keyboardAppearance="dark" style={s.input} value={skillName} onChangeText={setSkillName} placeholder="e.g. Guitar" />
+      <TextInput placeholderTextColor="#7A766B" keyboardAppearance="dark" style={s.input} value={skillName} onChangeText={setSkillName} placeholder={`e.g. ${IT_CATEGORIES.find((c) => c.label === categoryName)?.example ?? 'Python'}`} />
       <Text style={s.label}>Category</Text>
-      <TextInput placeholderTextColor="#7A766B" keyboardAppearance="dark" style={s.input} value={categoryName} onChangeText={setCategoryName} placeholder="e.g. Music" />
+      <View style={s.row}>
+        {IT_CATEGORIES.map((c) => (
+          <TouchableOpacity key={c.label} style={[s.pill, categoryName === c.label && s.pillActive]} onPress={() => setCategoryName(c.label)}>
+            <Text style={[s.pillText, categoryName === c.label && s.pillTextActive]}>{c.label}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
       <Text style={s.label}>Years of experience</Text>
       <TextInput placeholderTextColor="#7A766B" keyboardAppearance="dark" style={s.input} value={experienceYears} onChangeText={setExperienceYears} keyboardType="numeric" />
       <Text style={s.label}>Proficiency</Text>

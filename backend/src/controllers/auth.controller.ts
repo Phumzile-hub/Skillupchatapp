@@ -68,6 +68,12 @@ export async function discardUnverified(req: Request, res: Response) {
 }
 
 const sendVerificationSchema = z.object({ idToken: z.string().min(10) });
+
+/** True for "couldn't reach Google" errors, as opposed to a bad token. */
+function isNetworkError(e: any): boolean {
+  const code = String(e?.code ?? '');
+  return code.includes('network') || code === 'app/invalid-credential' || /ETIMEDOUT|ENOTFOUND|ECONNRESET|EAI_AGAIN|making request/i.test(String(e?.message ?? ''));
+}
 const lastSent = new Map<string, number>(); // uid -> time, to stop email spamming
 
 /** Sends the "verify your email" message through Brevo. */
@@ -82,7 +88,12 @@ export async function sendVerification(req: Request, res: Response) {
   let decoded;
   try {
     decoded = await firebaseAuth.verifyIdToken(parsed.data.idToken);
-  } catch {
+  } catch (e: any) {
+    // A network problem reaching Google is not the user's fault: say so, so the app can fall back.
+    if (isNetworkError(e)) {
+      console.error('Could not reach Firebase to check the token', e);
+      return res.status(502).json({ error: 'Could not send the email right now. Try again in a minute.', code: 'EMAIL_SEND_FAILED' });
+    }
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
   if (!decoded.email) return res.status(400).json({ error: 'This account has no email address.' });
@@ -95,13 +106,13 @@ export async function sendVerification(req: Request, res: Response) {
   }
   lastSent.set(decoded.uid, now);
 
-  const link = await firebaseAuth.generateEmailVerificationLink(decoded.email);
-  const { rows } = await pool.query('SELECT full_name FROM users WHERE firebase_uid = $1', [decoded.uid]);
-  const name = rows[0]?.full_name || (decoded.name as string | undefined) || decoded.email.split('@')[0];
-
   try {
+    const link = await firebaseAuth.generateEmailVerificationLink(decoded.email);
+    const { rows } = await pool.query('SELECT full_name FROM users WHERE firebase_uid = $1', [decoded.uid]);
+    const name = rows[0]?.full_name || (decoded.name as string | undefined) || decoded.email.split('@')[0];
     await sendEmail({ to: decoded.email, toName: name, ...verificationEmail(name, link) });
   } catch (e) {
+    // Any failure here (Firebase link, database, Brevo) answers 502 so the app falls back to Firebase's email.
     lastSent.delete(decoded.uid);
     console.error('Brevo send failed', e);
     return res.status(502).json({ error: 'Could not send the email right now. Try again in a minute.', code: 'EMAIL_SEND_FAILED' });

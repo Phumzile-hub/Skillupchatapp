@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { View, Text, StyleSheet, ActivityIndicator, ScrollView, TouchableOpacity, LayoutAnimation, Platform, UIManager } from 'react-native';
+import { View, Text, StyleSheet, ActivityIndicator, ScrollView, TouchableOpacity, LayoutAnimation } from 'react-native';
 import { Redirect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
@@ -8,12 +8,10 @@ import GoldButton from '../components/ui/GoldButton';
 import Crest from '../components/ui/Crest';
 import { colors } from '../constants/theme';
 
-if (Platform.OS === 'android') UIManager.setLayoutAnimationEnabledExperimental?.(true);
-
 const FEATURES = [
   {
-    icon: 'search', title: 'Find skilled people', text: 'Search by skill, category or location.',
-    steps: ['Type a skill like "guitar" or "Python"', 'Filter by category: Music, Design, Programming...', 'Open a profile to see skills, experience and ratings'],
+    icon: 'search', title: 'Find skilled people', text: 'Search IT skills by category or location.',
+    steps: ['Type an IT skill like "Python" or "AWS"', 'Filter by category: Programming, Cybersecurity, Cloud...', 'Open a profile to see skills, experience and ratings'],
   },
   {
     icon: 'chatbubbles', title: 'Chat in real time', text: 'Ask questions and agree on lessons.',
@@ -72,7 +70,6 @@ export default function Onboarding() {
                         <Text style={s.stepText}>{step}</Text>
                       </View>
                     ))}
-                    <GoldButton title="Get started" icon="arrow-forward" small onPress={() => router.push('/(auth)/register')} style={{ alignSelf: 'flex-start', marginTop: 12 }} />
                   </View>
                 )}
               </View>
@@ -81,7 +78,7 @@ export default function Onboarding() {
         </View>
 
         <View>
-          <GoldButton title="Create account" icon="sparkles" onPress={() => router.push('/(auth)/register')} />
+          <GoldButton title="Get started" icon="arrow-forward" onPress={() => router.push('/(auth)/register')} />
           <GoldButton title="I already have an account" variant="outline" onPress={() => router.push('/(auth)/login')} />
         </View>
       </ScrollView>

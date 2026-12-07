@@ -8,26 +8,17 @@ import LuxeBackground from '../../components/ui/LuxeBackground';
 import GoldCard from '../../components/ui/GoldCard';
 import Avatar from '../../components/ui/Avatar';
 import { colors, gradients } from '../../constants/theme';
+import { IT_CATEGORIES } from '../../constants/skills';
 
-// Categories seeded by the database migration.
+// IT categories only (see constants/skills.ts).
 const FILTERS: { label: string; value?: string }[] = [
   { label: 'All' },
-  { label: 'Programming', value: 'Programming' },
-  { label: 'Design', value: 'Design' },
-  { label: 'Music', value: 'Music' },
-  { label: 'Languages', value: 'Languages' },
-  { label: 'Business', value: 'Business' },
-  { label: 'Fitness', value: 'Fitness' },
-  { label: 'Mathematics', value: 'Mathematics' },
-  { label: 'Cooking', value: 'Cooking' },
-  { label: 'Photography', value: 'Photography' },
-  { label: 'Writing', value: 'Writing' },
-  { label: 'Technology', value: 'Technology' },
+  ...IT_CATEGORIES.map((c) => ({ label: c.label, value: c.label })),
 ];
 
 export default function Discover() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ category?: string }>();
+  const params = useLocalSearchParams() as { category?: string };
   const [q, setQ] = useState('');
   const [providers, setProviders] = useState<any[]>([]);
   const [category, setCategory] = useState<string | undefined>(params.category);
@@ -60,7 +51,7 @@ export default function Discover() {
           <Ionicons name="search" size={20} color={colors.gold} />
           <TextInput
             style={s.searchInput}
-            placeholder="Search a skill, e.g. guitar"
+            placeholder="Search a skill, e.g. Python"
             placeholderTextColor={colors.faint}
             keyboardAppearance="dark"
             value={q}
@@ -117,7 +108,7 @@ export default function Discover() {
               <Ionicons name={error ? 'cloud-offline-outline' : 'search-outline'} size={40} color={colors.goldLine} />
               <Text style={error ? s.error : s.empty}>{error ?? 'No one matches yet. Try another skill.'}</Text>
             </View>
-          ) : null}
+          ) : undefined}
         />
       </View>
     </LuxeBackground>

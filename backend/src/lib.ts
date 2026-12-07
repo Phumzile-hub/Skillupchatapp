@@ -12,3 +12,9 @@ export async function isMember(conversationId: string, userId: string) {
 export function zodMessage(err: { issues: { path: (string | number)[]; message: string }[] }) {
   return err.issues.map((i) => (i.path.length ? `${i.path.join('.')}: ${i.message}` : i.message)).join('; ');
 }
+
+/** The only skill categories allowed: IT skills. Same list as frontend/constants/skills.ts. */
+export const IT_CATEGORIES = [
+  'Programming', 'Web Development', 'Mobile Development', 'Data & AI', 'Databases',
+  'Cybersecurity', 'Cloud & DevOps', 'Networking', 'UI/UX Design', 'IT Support',
+] as const;

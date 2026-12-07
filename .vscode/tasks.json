@@ -1,0 +1,67 @@
+{
+  // Run everything with Ctrl+Shift+B ("Run Skill Up Chat").
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install everything",
+      "type": "shell",
+      "command": "npm run setup",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend (API on port 4000)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "isBackground": true,
+      "presentation": { "group": "skillup", "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": {
+        "pattern": { "regexp": "^x^" },
+        "background": { "activesBegin": ".", "beginsPattern": "ts-node-dev", "endsPattern": "Skill Up Chat API on" }
+      }
+    },
+    {
+      "label": "App (Expo)",
+      "type": "shell",
+      "command": "npx expo start --web",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "presentation": { "group": "skillup", "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": {
+        "pattern": { "regexp": "^x^" },
+        "background": { "activesBegin": ".", "beginsPattern": "Starting", "endsPattern": "Metro|Waiting on" }
+      }
+    },
+    {
+      "label": "Run Skill Up Chat",
+      "dependsOn": ["Backend (API on port 4000)", "App (Expo)"],
+      "dependsOrder": "parallel",
+      // Starts by itself when the folder opens (VS Code asks once to allow automatic tasks).
+      "runOptions": { "runOn": "folderOpen" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Create database tables",
+      "type": "shell",
+      "command": "npm run migrate",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Add demo data",
+      "type": "shell",
+      "command": "npm run seed",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Remove demo data",
+      "type": "shell",
+      "command": "npm run seed:remove",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": []
+    }
+  ]
+}

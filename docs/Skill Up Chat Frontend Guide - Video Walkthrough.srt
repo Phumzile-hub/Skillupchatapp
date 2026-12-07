@@ -1,0 +1,643 @@
+1
+00:00:00,500 --> 00:00:01,089
+Welcome.
+
+2
+00:00:01,089 --> 00:00:05,657
+This video walks you through the Skill Up Chat frontend guide.
+
+3
+00:00:05,657 --> 00:00:11,551
+The frontend is the part of the app that runs on the phone, or in a web browser.
+
+4
+00:00:11,551 --> 00:00:13,834
+It's what people see and touch.
+
+5
+00:00:13,834 --> 00:00:17,739
+You don't need any coding experience to follow along.
+
+6
+00:00:17,739 --> 00:00:28,863
+We'll start with what the app does and the basic ideas, then look at the tools it's built with, how the pieces fit together, and how each screen works.
+
+7
+00:00:28,863 --> 00:00:32,915
+By the end, you'll know where everything lives and why.
+
+8
+00:00:34,315 --> 00:00:40,853
+Skill Up Chat connects people who want to learn a skill with people who can teach it.
+
+9
+00:00:40,853 --> 00:00:45,084
+Someone who plays guitar lists Guitar on their profile.
+
+10
+00:00:45,084 --> 00:00:54,929
+Someone who wants lessons searches for it, opens that profile, starts a chat, agrees on a price, and leaves a review afterwards.
+
+11
+00:00:54,929 --> 00:00:59,391
+The frontend doesn't store anything permanently by itself.
+
+12
+00:00:59,391 --> 00:01:01,083
+Think of a restaurant.
+
+13
+00:01:01,083 --> 00:01:04,698
+The frontend is the dining room and the waiter.
+
+14
+00:01:04,698 --> 00:01:09,236
+The backend is the kitchen, and the database is the pantry.
+
+15
+00:01:09,236 --> 00:01:13,313
+In this app, the waiter is a file called api dot T S.
+
+16
+00:01:14,713 --> 00:01:17,698
+Three words appear on almost every page.
+
+17
+00:01:17,698 --> 00:01:25,084
+A component is a reusable piece of screen, written as a function that returns what should be drawn.
+
+18
+00:01:25,084 --> 00:01:31,724
+A button is a component, and a whole screen is also a component, built from smaller ones.
+
+19
+00:01:31,724 --> 00:01:37,842
+Props are the settings you pass into a component, like giving a heading its title.
+
+20
+00:01:37,842 --> 00:01:46,646
+State is information a component remembers that can change while the app runs, like the text typed into the email box.
+
+21
+00:01:46,646 --> 00:01:48,810
+You create it with use State.
+
+22
+00:01:48,810 --> 00:01:53,212
+When state changes, React redraws the screen automatically.
+
+23
+00:01:54,612 --> 00:02:02,181
+Functions whose names start with use, like use State, use Effect and use Auth, are called hooks.
+
+24
+00:02:02,181 --> 00:02:09,987
+They give a component extra powers, such as remembering things or running code at the right moment.
+
+25
+00:02:09,987 --> 00:02:15,112
+Talking to a server takes time, so the code uses async and await.
+
+26
+00:02:15,112 --> 00:02:18,976
+Await means: pause here until the answer arrives.
+
+27
+00:02:18,976 --> 00:02:23,312
+Try, catch and finally handle anything that goes wrong.
+
+28
+00:02:23,312 --> 00:02:24,574
+Finally, tokens.
+
+29
+00:02:24,574 --> 00:02:26,939
+Think of a festival wristband.
+
+30
+00:02:26,939 --> 00:02:34,272
+You show your ticket once at the gate, and after that every stage just checks your wristband.
+
+31
+00:02:34,272 --> 00:02:41,999
+Logging in is the gate, the I D token is the wristband, and every request to the backend shows it.
+
+32
+00:02:43,399 --> 00:02:48,381
+Here are the main tools, all listed in the package dot json file.
+
+33
+00:02:48,381 --> 00:02:51,370
+React builds screens out of components.
+
+34
+00:02:51,370 --> 00:02:57,272
+React Native is React for phones, so one codebase runs on Android and iPhone.
+
+35
+00:02:57,272 --> 00:03:04,323
+Expo handles the hard setup, so you can open the app on your own phone with the Expo Go app.
+
+36
+00:03:04,323 --> 00:03:08,921
+Expo Router turns each file in the app folder into a screen.
+
+37
+00:03:08,921 --> 00:03:16,586
+TypeScript is JavaScript with types, so the editor warns you about mistakes before you run anything.
+
+38
+00:03:16,586 --> 00:03:23,637
+Firebase Authentication is Google's login service, so the app never stores passwords itself.
+
+39
+00:03:23,637 --> 00:03:27,393
+Socket I O keeps a live connection open for chat.
+
+40
+00:03:27,393 --> 00:03:32,221
+And Async Storage remembers your login after you close the app.
+
+41
+00:03:33,621 --> 00:03:40,342
+The frontend has about forty code files and just under three thousand lines of code.
+
+42
+00:03:40,342 --> 00:03:44,743
+They're sorted into folders, like drawers in a kitchen.
+
+43
+00:03:44,743 --> 00:03:49,944
+The app folder holds the screens, and every file in it is a page.
+
+44
+00:03:49,944 --> 00:03:54,265
+Components holds reusable pieces like the gold button.
+
+45
+00:03:54,265 --> 00:03:57,066
+Context remembers who is logged in.
+
+46
+00:03:57,066 --> 00:04:01,706
+Services holds every file that talks to the outside world.
+
+47
+00:04:01,706 --> 00:04:07,388
+Constants holds the colours, and types describes the shape of the data.
+
+48
+00:04:07,388 --> 00:04:12,589
+So when the chat screen breaks, you know to open the chat folder.
+
+49
+00:04:12,589 --> 00:04:16,029
+When a request fails, you open api dot T S.
+
+50
+00:04:17,429 --> 00:04:24,270
+Architecture means the big picture: which parts exist, and who is allowed to talk to whom.
+
+51
+00:04:24,270 --> 00:04:26,779
+This frontend is built in layers.
+
+52
+00:04:26,779 --> 00:04:28,527
+Screens are at the top.
+
+53
+00:04:28,527 --> 00:04:37,116
+They're built from components, they read the login state from Auth Context, and they take colours from the theme.
+
+54
+00:04:37,116 --> 00:04:40,993
+Only the services layer talks to the outside world.
+
+55
+00:04:40,993 --> 00:04:56,575
+Outside the phone there are three things: Firebase, which checks passwords and hands out tokens; the backend server on port four thousand; and the database on Supabase, which only the backend ever touches.
+
+56
+00:04:56,575 --> 00:04:58,855
+Layers mean one place per job.
+
+57
+00:04:58,855 --> 00:05:03,872
+If the server address changes, you edit one file and nothing else.
+
+58
+00:05:05,272 --> 00:05:08,626
+The app talks to the backend in two ways.
+
+59
+00:05:08,626 --> 00:05:17,297
+H T T P requests, in api dot T S, are like phoning a shop: the app asks a question and the server answers.
+
+60
+00:05:17,297 --> 00:05:21,306
+These load lists, save changes and send messages.
+
+61
+00:05:21,306 --> 00:05:27,687
+The WebSocket, in socket dot T S, is like keeping a walkie-talkie switched on.
+
+62
+00:05:27,687 --> 00:05:39,876
+Either side can speak at any time, so the server can tell your phone the moment a new message arrives, or the moment the other person has seen yours.
+
+63
+00:05:41,276 --> 00:05:46,929
+When the app opens, the package dot json file hands control to Expo Router.
+
+64
+00:05:46,929 --> 00:05:50,246
+Expo Router runs the root layout file first.
+
+65
+00:05:50,246 --> 00:05:57,707
+It keeps the splash screen up until the icon font has loaded, so icons never appear as empty boxes.
+
+66
+00:05:57,707 --> 00:06:04,114
+It wraps the whole app in the Auth Provider, so every screen can ask who's logged in.
+
+67
+00:06:04,114 --> 00:06:10,596
+A small guard called Auth Gate sends logged-out visitors away from members-only pages.
+
+68
+00:06:10,596 --> 00:06:24,464
+Finally the start screen decides where you go: a spinner while it checks, the Home tabs if you're logged in, the check-your-email page if you haven't verified yet, or the welcome page.
+
+69
+00:06:25,864 --> 00:06:30,804
+With Expo Router, the file's location is the screen's address.
+
+70
+00:06:30,804 --> 00:06:32,876
+index is the welcome page.
+
+71
+00:06:32,876 --> 00:06:37,497
+Folders in round brackets, like auth and tabs, are groups.
+
+72
+00:06:37,497 --> 00:06:41,640
+They organise files but don't appear in the address.
+
+73
+00:06:41,640 --> 00:06:44,987
+Square brackets mean a value that changes.
+
+74
+00:06:44,987 --> 00:06:54,867
+So the chat file in square brackets serves every conversation, and the screen reads the conversation's I D from the address.
+
+75
+00:06:54,867 --> 00:07:00,923
+Files named underscore layout are frames around the screens in their folder.
+
+76
+00:07:00,923 --> 00:07:03,552
+There are two kinds of navigator.
+
+77
+00:07:03,552 --> 00:07:08,811
+A Stack piles screens up like cards, and Back removes the top one.
+
+78
+00:07:08,811 --> 00:07:15,026
+Tabs give you the four buttons at the bottom: Home, Search, Chats and Profile.
+
+79
+00:07:16,426 --> 00:07:20,354
+Almost every screen needs to know who the user is.
+
+80
+00:07:20,354 --> 00:07:26,167
+Instead of passing that from screen to screen, the app uses React Context.
+
+81
+00:07:26,167 --> 00:07:28,052
+Think of a notice board.
+
+82
+00:07:28,052 --> 00:07:31,508
+You pin one note where everyone can read it.
+
+83
+00:07:31,508 --> 00:07:37,164
+The Auth Provider is the board, and use Auth is walking past to read it.
+
+84
+00:07:37,164 --> 00:07:41,171
+It's the most important logic file in the frontend.
+
+85
+00:07:41,171 --> 00:07:48,162
+At its heart is a function called apply Firebase User, which picks one of three outcomes.
+
+86
+00:07:48,162 --> 00:07:51,304
+No one logged in: show the welcome page.
+
+87
+00:07:51,304 --> 00:07:56,568
+Logged in but email not verified: show the check-your-email screen.
+
+88
+00:07:56,568 --> 00:08:01,674
+Fully verified: load the profile from the backend and go to Home.
+
+89
+00:08:03,074 --> 00:08:06,218
+Here's what happens when you tap Sign Up.
+
+90
+00:08:06,218 --> 00:08:08,442
+Firebase creates the account.
+
+91
+00:08:08,442 --> 00:08:10,820
+The backend saves your profile.
+
+92
+00:08:10,820 --> 00:08:20,329
+A verification email is sent, first through a branded Brevo email, and if that isn't set up, through Firebase's plain email.
+
+93
+00:08:20,329 --> 00:08:25,315
+You land on the check-your-email screen until you click the link.
+
+94
+00:08:25,315 --> 00:08:27,845
+There's a clever safety net, too.
+
+95
+00:08:27,845 --> 00:08:32,294
+If the server was off during sign-up, sign-up still works.
+
+96
+00:08:32,294 --> 00:08:38,506
+The missing profile is created quietly the first time you log in after verifying.
+
+97
+00:08:38,506 --> 00:08:48,936
+Changing your password or deleting your account asks for your password again, so someone who picks up an unlocked phone can't take over.
+
+98
+00:08:50,336 --> 00:08:55,842
+Every request to the backend goes through one function in api dot T S.
+
+99
+00:08:55,842 --> 00:08:57,415
+It does four things.
+
+100
+00:08:57,415 --> 00:09:01,427
+First it attaches a fresh I D token, the wristband.
+
+101
+00:09:01,427 --> 00:09:03,472
+Then it sends the request.
+
+102
+00:09:03,472 --> 00:09:13,227
+If there's no answer at all, it shows a helpful message saying the server can't be reached, along with the address it tried.
+
+103
+00:09:13,227 --> 00:09:16,924
+Next it reads the reply and turns it into data.
+
+104
+00:09:16,924 --> 00:09:23,689
+Finally, if something went wrong, it throws an error with a message a person can read.
+
+105
+00:09:23,689 --> 00:09:26,520
+Screens never deal with any of this.
+
+106
+00:09:26,520 --> 00:09:29,274
+They just say api dot get messages.
+
+107
+00:09:29,274 --> 00:09:41,073
+A small file called config dot T S works out the server's address: from the dot env file if it's set, otherwise from the computer that's running Expo.
+
+108
+00:09:42,473 --> 00:09:43,549
+Now live chat.
+
+109
+00:09:43,549 --> 00:09:48,696
+When you send a message, your phone saves it with a normal request.
+
+110
+00:09:48,696 --> 00:09:55,610
+The server then pushes it live to the other person's phone, and refreshes their chat list.
+
+111
+00:09:55,610 --> 00:10:00,527
+When they read it, your phone is told, and Sent changes to Seen.
+
+112
+00:10:00,527 --> 00:10:08,055
+The whole app shares one socket connection, and it fetches a fresh token every time it reconnects.
+
+113
+00:10:08,055 --> 00:10:18,657
+Your own message arrives twice, once as the reply and once as a live event, so the chat screen checks the message I D to avoid duplicates.
+
+114
+00:10:18,657 --> 00:10:22,729
+And when the screen closes, it removes its listeners.
+
+115
+00:10:22,729 --> 00:10:27,876
+Otherwise, messages would start appearing two, three or four times.
+
+116
+00:10:29,276 --> 00:10:31,922
+The look and feel is black and gold.
+
+117
+00:10:31,922 --> 00:10:40,962
+All the main colours live in one file, theme dot T S, so changing the gold there changes it everywhere that uses the theme.
+
+118
+00:10:40,962 --> 00:10:46,549
+The background is almost black, which is softer on the eyes than pure black.
+
+119
+00:10:46,549 --> 00:10:52,429
+Text is a warm off-white, and errors use a soft red that shows up well on black.
+
+120
+00:10:52,429 --> 00:10:58,162
+The gold buttons, cards and avatar rings all use a three-colour gold gradient.
+
+121
+00:10:58,162 --> 00:11:10,583
+These pieces are reusable components, like Gold Button, Gold Card, Avatar and the password box with its show and hide eye, so the same button isn't written twenty times.
+
+122
+00:11:11,983 --> 00:11:14,577
+The guide then tours every screen.
+
+123
+00:11:14,577 --> 00:11:25,409
+There's the welcome page, sign up and log in, and the check-your-email screen, which checks every few seconds whether you've clicked the link.
+
+124
+00:11:25,409 --> 00:11:40,130
+The four tabs are Home, with categories and top teachers; Search, which filters by skill, category and location; Chats, the list of your conversations; and Profile, with your skills and rating.
+
+125
+00:11:40,130 --> 00:11:51,649
+From there you can open someone's profile to connect and start a chat, chat in real time, make lesson agreements, add a skill, and manage your account.
+
+126
+00:11:51,649 --> 00:11:58,361
+For each screen, the guide explains what it shows, what it remembers, and what it loads.
+
+127
+00:11:59,761 --> 00:12:04,407
+Agreements are how two people settle on a lesson and a price.
+
+128
+00:12:04,407 --> 00:12:06,844
+An agreement starts as Proposed.
+
+129
+00:12:06,844 --> 00:12:11,414
+The other person, not the one who proposed it, taps Confirm.
+
+130
+00:12:11,414 --> 00:12:20,706
+Once the lesson has happened, either person marks it Completed, and then each of them can leave a one to five star review.
+
+131
+00:12:20,706 --> 00:12:27,408
+At any point before that, either person can cancel, and the app asks are you sure first.
+
+132
+00:12:27,408 --> 00:12:33,805
+Every change is pushed live over the socket, so both chat screens update right away.
+
+133
+00:12:35,205 --> 00:12:40,173
+Once you spot a few patterns, the code gets much easier to read.
+
+134
+00:12:40,173 --> 00:12:45,840
+Almost every screen keeps three pieces of state: loading, error and busy.
+
+135
+00:12:45,840 --> 00:12:53,680
+Every request is wrapped in try, catch and finally, so a failure shows a message instead of crashing.
+
+136
+00:12:53,680 --> 00:12:58,725
+Use Focus Effect reloads data whenever you come back to a screen.
+
+137
+00:12:58,725 --> 00:13:03,305
+Anything that starts listening also cleans up after itself.
+
+138
+00:13:03,305 --> 00:13:08,195
+Double ampersands show something only when a condition is true.
+
+139
+00:13:08,195 --> 00:13:10,989
+And state is never changed directly.
+
+140
+00:13:10,989 --> 00:13:15,569
+Instead, the code makes a new list with the new item added.
+
+141
+00:13:16,969 --> 00:13:21,562
+To run the app, open a terminal in the frontend folder.
+
+142
+00:13:21,562 --> 00:13:30,999
+Run npm install once to download the packages, then N P X expo start, and scan the Q R code with the Expo Go app.
+
+143
+00:13:30,999 --> 00:13:34,590
+Or run npm run web to open it in a browser.
+
+144
+00:13:34,590 --> 00:13:37,847
+Make sure the backend is running first.
+
+145
+00:13:37,847 --> 00:13:41,688
+The guide includes recipes for common changes.
+
+146
+00:13:41,688 --> 00:13:49,037
+To add a screen, just create a file in the app folder, and its path becomes its address.
+
+147
+00:13:49,037 --> 00:13:54,883
+To call a new backend request, add a named function to the api object.
+
+148
+00:13:54,883 --> 00:13:58,558
+And to change a colour, edit the theme file.
+
+149
+00:13:59,958 --> 00:14:02,984
+The guide is honest about weak spots too.
+
+150
+00:14:02,984 --> 00:14:05,421
+There are no automated tests yet.
+
+151
+00:14:05,421 --> 00:14:13,172
+About a hundred and thirty colours are typed straight into screen files instead of coming from the theme.
+
+152
+00:14:13,172 --> 00:14:15,978
+All of a chat's messages load at once.
+
+153
+00:14:15,978 --> 00:14:20,924
+Profile pictures aren't shown, and there are no push notifications.
+
+154
+00:14:20,924 --> 00:14:22,696
+But plenty is done well.
+
+155
+00:14:22,696 --> 00:14:36,206
+The layers are clean, every request goes through one function, the app explains itself clearly when the server is off, login is handled carefully, and listeners are always cleaned up.
+
+156
+00:14:37,606 --> 00:14:45,484
+Finally, chapter nineteen goes through every one of the fifty files in the frontend folder, one by one.
+
+157
+00:14:45,484 --> 00:14:50,149
+It explains what each file is for and walks through its code.
+
+158
+00:14:50,149 --> 00:14:54,432
+Keep it open next to VS Code while you read the project.
+
+159
+00:14:54,432 --> 00:14:58,944
+Chapter twenty is a glossary for any word that feels fuzzy.
+
+160
+00:14:58,944 --> 00:15:06,209
+A good way to learn is to read a chapter, open the same file, and try changing one small thing.
+
+161
+00:15:06,209 --> 00:15:10,416
+Thanks for watching, and enjoy exploring Skill Up Chat.

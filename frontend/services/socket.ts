@@ -8,7 +8,8 @@ let socket: Socket | null = null;
 export function getSocket(): Socket {
   if (!socket) {
     socket = io(SERVER_URL, {
-      transports: ['websocket'],
+      // Start with HTTP polling (works through the dev server and tunnels), then upgrade to WebSocket when possible.
+      transports: ['polling', 'websocket'],
       auth: (cb) => {
         getIdToken().then((token) => cb({ token }), () => cb({}));
       },
