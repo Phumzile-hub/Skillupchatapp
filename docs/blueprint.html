@@ -1,0 +1,455 @@
+<meta charset="utf-8">
+<title>Skill Up Chat Blueprint</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a product blueprint for the team and reviewers
+   IDEA the app's own black-and-gold product sheet: real screens on top, wiring underneath
+   PICTURE a strip of nine phone mockups, then hand-drawn system and flow diagrams
+   COLOUR night black ground, warm ink, gold leading, muted teal for "external service", red for cancel
+   TYPE Figtree 800 display + Inter text
+   LAYOUT laptop: title row, phones in a 4-5 wide grid; phone: one phone per row, diagrams scroll sideways */
+:root{color-scheme:dark;--bg:#0a0a0a;--card:#151515;--raised:#1c1a15;--line:#2c2a24;--gline:#3a3120;--ink:#f3f0e6;--muted:#a39e8f;--faint:#7a766b;--gold:#d4af37;--goldl:#f3d98b;--soft:#2a2410;--teal:#5fb3a8;--red:#f87171}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:Figtree,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);background:radial-gradient(900px 420px at 92% -10%,rgba(212,175,55,.16),transparent 70%),var(--bg);border-bottom:1px solid var(--gline)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:28px}
+h1{font-size:clamp(34px,5vw,52px);font-weight:900}
+h1 span{color:var(--gold)}
+.lede{color:var(--muted);max-width:620px;margin:10px 0 0}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.key{border:1px solid var(--gline);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted);white-space:nowrap}
+.key b{color:var(--gold);font-weight:700}
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px 22px}
+.shot{display:flex;flex-direction:column;align-items:center;gap:10px}
+.shot figcaption{font-size:14px;color:var(--muted);text-align:center;max-width:250px}
+.shot figcaption b{display:block;color:var(--ink);font-family:Figtree;font-size:15px}
+.phone{width:240px;height:500px;border-radius:34px;background:#000;padding:8px;box-shadow:0 0 0 1px #2a2a2a,0 18px 40px rgba(0,0,0,.6)}
+.scr{position:relative;height:100%;border-radius:27px;overflow:hidden;background:radial-gradient(260px 200px at 100% 0,rgba(212,175,55,.12),transparent 70%),#0a0a0a;font-size:11px;line-height:1.35;display:flex;flex-direction:column}
+.sb{display:flex;justify-content:space-between;padding:8px 16px 4px;font-size:10px;font-weight:600;color:var(--ink)}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 12px 8px;color:var(--gold);font:700 13px Figtree}
+.bd{flex:1;padding:4px 12px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.tabs{display:flex;justify-content:space-around;border-top:1px solid var(--gline);padding:7px 0 12px;font-size:9px;color:var(--faint)}
+.tabs i{font-style:normal;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs i::before{content:"";width:16px;height:13px;border:1.5px solid currentColor;border-radius:4px}
+.tabs .on{color:var(--gold)}
+.tabs .on::before{background:rgba(212,175,55,.25)}
+.btn{background:linear-gradient(135deg,#f7e3a1,#d4af37 55%,#a8841f);color:#0a0a0a;border-radius:9px;text-align:center;padding:8px;font:800 11px Figtree;box-shadow:0 4px 12px rgba(212,175,55,.25)}
+.btn.o{background:rgba(212,175,55,.06);color:var(--gold);border:1.2px solid var(--gold);box-shadow:none}
+.fld{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 9px;color:var(--ink)}
+.fld.ph{color:var(--faint)}
+.fld.focus{border-color:var(--gold)}
+.card{border:1px solid var(--gline);background:linear-gradient(135deg,#1e1b15,#121212);border-radius:12px;padding:8px;display:flex;align-items:center;gap:8px}
+.av{flex:none;width:30px;height:30px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#f7e3a1,#d4af37,#a8841f)}
+.av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#1c1a15;color:var(--goldl);font:800 10px Figtree}
+.av.lg{width:58px;height:58px}.av.lg span{font-size:18px}
+.nm{font:700 11.5px Figtree;color:var(--ink)}
+.sm{font-size:9.5px;color:var(--muted)}
+.pill{margin-left:auto;background:var(--gold);color:#0a0a0a;border-radius:99px;padding:2px 7px;font:800 9.5px Figtree;white-space:nowrap}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 8px;font-size:9.5px;color:var(--muted)}
+.chip.on{background:linear-gradient(135deg,#f7e3a1,#d4af37);color:#0a0a0a;border-color:transparent;font-weight:700}
+.crest{width:64px;height:64px;margin:10px auto 0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(212,175,55,.5)}
+.crest i{width:36px;height:36px;border-radius:9px;transform:rotate(45deg);background:linear-gradient(135deg,#f7e3a1,#d4af37,#a8841f)}
+.big{font:900 22px Figtree;text-align:center;color:var(--ink)}
+.big span{color:var(--gold)}
+.ttl{font:900 17px Figtree;color:var(--ink)}
+.kick{font:700 8.5px Figtree;letter-spacing:.25em;color:var(--gold);text-align:center}
+.hero{border-radius:12px;padding:10px;background:linear-gradient(135deg,#f7e3a1,#d4af37 55%,#a8841f);color:#0a0a0a}
+.hero b{display:block;font:900 12.5px Figtree;margin:2px 0 7px}
+.hero span{display:inline-block;background:#0a0a0a;color:var(--gold);border-radius:6px;padding:4px 8px;font:700 9.5px Figtree}
+.cats{display:flex;gap:6px}
+.cat{flex:1;border:1px solid var(--gline);background:var(--card);border-radius:10px;padding:6px 2px;text-align:center;font-size:8.5px;color:var(--ink)}
+.cat::before{content:"";display:block;width:18px;height:18px;margin:0 auto 4px;border-radius:50%;background:var(--soft);border:1px solid #5c4a1a}
+.sec{display:flex;align-items:center;gap:6px;font:800 11.5px Figtree;color:var(--ink)}
+.sec::before{content:"";width:3px;height:11px;border-radius:2px;background:var(--gold)}
+.chk{display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--faint)}
+.chk::before{content:"";width:9px;height:9px;border-radius:50%;border:1.2px solid currentColor}
+.chk.ok{color:var(--goldl)}.chk.ok::before{background:var(--gold);border-color:var(--gold)}
+.msgs{display:flex;flex-direction:column;gap:5px}
+.me,.them{max-width:78%;padding:6px 8px;border-radius:11px;font-size:10px}
+.me{align-self:flex-end;background:linear-gradient(135deg,#f7e3a1,#d4af37);color:#0a0a0a;border-bottom-right-radius:3px}
+.them{align-self:flex-start;background:#1a1814;border:1px solid var(--gline);border-bottom-left-radius:3px}
+.them b{display:block;color:var(--gold);font-size:8.5px}
+.tm{font-size:8px;color:var(--faint);align-self:flex-end}
+.stars{color:var(--gold);font-size:20px;letter-spacing:2px}
+.stars s{color:#3a372f;text-decoration:none}
+.stats{display:flex;border:1px solid var(--gline);border-radius:9px;background:rgba(212,175,55,.07);padding:6px 0}
+.stats div{flex:1;text-align:center;font-size:8.5px;color:var(--muted)}
+.stats b{display:block;color:var(--gold);font:900 14px Figtree}
+.menu{border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.menu div{padding:7px 9px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--ink)}
+.menu div:first-child{border-top:0}.menu div::after{content:"›";color:var(--faint)}
+.note{border:1px solid var(--gline);background:var(--soft);color:var(--goldl);border-radius:9px;padding:7px;font-size:9.5px}
+.link{color:var(--gold);text-align:center;font-weight:600;font-size:10px}
+.sec2{border-top:1px solid var(--gline)}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:8px}
+.sub{color:var(--muted);max-width:760px;margin:0 0 22px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.panel{border:1px solid var(--gline);background:var(--card);border-radius:16px;padding:18px}
+.panel h3{font-size:17px;margin-bottom:8px;color:var(--gold)}
+.panel ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.panel li{margin:4px 0}.panel li b{color:var(--ink);font-weight:600}
+figure.dia{margin:0}
+.scroll{overflow-x:auto;border:1px solid var(--gline);background:linear-gradient(180deg,#121212,#0d0d0d);border-radius:16px;padding:14px}
+.scroll svg{display:block;width:100%;height:auto;color:var(--ink)}
+.dia figcaption{color:var(--muted);font-size:14px;margin-top:10px;max-width:900px}
+.flows{display:grid;gap:34px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:14px}
+.step{border-left:2px solid var(--gold);padding:2px 0 2px 12px;font-size:14.5px;color:var(--muted)}
+.step b{display:block;color:var(--ink);font-family:Figtree;font-size:15px}
+.foot{color:var(--faint);font-size:13px;border-top:1px solid var(--gline)}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.phones{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Skill Up Chat <span>blueprint</span></h1>
+        <p class="lede">Screen mockups of the app as built, and how its parts work together: from sign-up and email verification to finding a teacher, chatting, agreeing on a session and leaving a review.</p>
+      </div>
+      <div class="keys">
+        <span class="key"><b>9</b> screens</span>
+        <span class="key"><b>5</b> moving parts</span>
+        <span class="key"><b>3</b> core flows</span>
+      </div>
+    </div>
+
+    <div class="phones">
+      <!-- 1 Start -->
+      <figure class="shot"><div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="bd" style="justify-content:space-between;padding-bottom:16px">
+          <div><div class="crest"><i></i></div>
+          <p class="kick" style="margin:12px 0 4px">LEARN · TEACH · GROW</p>
+          <div class="big">Skill Up <span>Chat</span></div>
+          <p class="sm" style="text-align:center;margin:3px 0 0">Find skills. Get help. Grow together.</p></div>
+          <div style="display:grid;gap:6px">
+            <div class="card"><div class="nm">Find skilled people<div class="sm">Search by skill, category or location</div></div><span class="sm" style="margin-left:auto;color:var(--gold)">⌄</span></div>
+            <div class="card"><div class="nm">Chat in real time<div class="sm">Ask questions, agree on lessons</div></div><span class="sm" style="margin-left:auto;color:var(--gold)">⌄</span></div>
+            <div class="card"><div class="nm">Build your reputation<div class="sm">Reviewed after every session</div></div><span class="sm" style="margin-left:auto;color:var(--gold)">⌄</span></div>
+          </div>
+          <div style="display:grid;gap:6px"><div class="btn">Create account</div><div class="btn o">I already have an account</div></div>
+        </div>
+      </div></div><figcaption><b>1. Start</b>Feature cards open to show how each part works.</figcaption></figure>
+
+      <!-- 2 Sign up -->
+      <figure class="shot"><div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="bar">‹ Sign up</div>
+        <div class="bd">
+          <div class="crest" style="width:44px;height:44px;margin-top:0"><i style="width:24px;height:24px;border-radius:6px"></i></div>
+          <div class="ttl" style="text-align:center">Create your account</div>
+          <div class="fld">Thandi Radebe</div>
+          <div class="fld">thandi@gmai.com</div>
+          <div class="sm" style="color:var(--goldl)">Did you mean <u>thandi@gmail.com</u>? Tap to fix.</div>
+          <div class="fld focus">••••••••</div>
+          <div class="chk ok">At least 8 characters</div>
+          <div class="chk ok">Upper and lower case letters</div>
+          <div class="chk ok">A number</div>
+          <div class="chk">A symbol (! @ # $)</div>
+          <div class="fld ph">Confirm password</div>
+          <div class="btn" style="opacity:.5">Sign Up</div>
+        </div>
+      </div></div><figcaption><b>2. Sign up</b>Live password rules and email typo check.</figcaption></figure>
+
+      <!-- 3 Verify -->
+      <figure class="shot"><div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="bd" style="justify-content:center;gap:9px;padding-bottom:30px">
+          <svg viewBox="0 0 40 30" width="56" style="align-self:center" aria-hidden="true"><rect x="2" y="4" width="30" height="22" rx="4" fill="#d4af37"/><path d="M4 7l13 10 13-10" fill="none" stroke="#0a0a0a" stroke-width="2.5"/><circle cx="33" cy="6" r="5" fill="#d4af37" stroke="#0a0a0a" stroke-width="1.5"/></svg>
+          <div class="ttl" style="text-align:center;color:var(--gold)">Check your email</div>
+          <p class="sm" style="text-align:center;margin:0">We sent a verification link to<br><b style="color:var(--ink)">thandi@gmail.com</b><br>Open it, then come back here.</p>
+          <div class="sm" style="text-align:center;color:var(--goldl)">Checking automatically every 5 s…</div>
+          <div class="btn">I've verified my email</div>
+          <div class="btn o">Resend email in 42s</div>
+          <div class="link">Wrong email? Start again</div>
+          <div class="link" style="color:var(--muted);font-weight:500">Log out</div>
+        </div>
+      </div></div><figcaption><b>3. Verify email</b>Brevo sends the link; the app moves on by itself.</figcaption></figure>
+
+      <!-- 4 Home -->
+      <figure class="shot"><div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="bd">
+          <div style="display:flex;align-items:center"><div><div class="sm">Welcome back,</div><div class="ttl">Thandi</div></div><div class="av" style="margin-left:auto"><span>TR</span></div></div>
+          <div class="hero"><div style="font:800 7.5px Figtree;letter-spacing:.2em;opacity:.6">SKILL UP TODAY</div><b>Find someone who can teach you anything.</b><span>Browse skills</span></div>
+          <div class="sec">Categories</div>
+          <div class="cats"><div class="cat">Code</div><div class="cat">Design</div><div class="cat">Music</div><div class="cat">Cooking</div></div>
+          <div class="sec">Top providers</div>
+          <div class="card"><div class="av"><span>KB</span></div><div><div class="nm">Kevin Botha</div><div class="sm">Bloemfontein · 2 skills</div></div><span class="pill">★ 5.0</span></div>
+          <div class="card"><div class="av"><span>GN</span></div><div><div class="nm">Grace Naidoo</div><div class="sm">Durban · 2 skills</div></div><span class="pill">★ 4.9</span></div>
+          <div class="card"><div class="av"><span>AP</span></div><div><div class="nm">Aisha Patel</div><div class="sm">Cape Town · 2 skills</div></div><span class="pill">★ 4.8</span></div>
+        </div>
+        <div class="tabs"><i class="on">Home</i><i>Search</i><i>Chat</i><i>Profile</i></div>
+      </div></div><figcaption><b>4. Home</b>Best-rated providers and quick categories.</figcaption></figure>
+
+      <!-- 5 Discover -->
+      <figure class="shot"><div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="bd">
+          <div class="ttl">Discover</div>
+          <div class="fld" style="display:flex;gap:6px;align-items:center"><span style="color:var(--gold)">⌕</span>guitar</div>
+          <div class="chips"><span class="chip">All</span><span class="chip on">Music</span><span class="chip">Languages</span><span class="chip">Fitness</span><span class="chip">Cooking</span></div>
+          <div class="card"><div class="av"><span>KS</span></div><div><div class="nm">Kagiso Sithole</div><div class="sm">Session guitarist and teacher</div><div class="sm"><b style="color:var(--gold)">★ 4.9</b> · 2 skills · Soweto</div></div></div>
+          <div class="card"><div class="av"><span>GN</span></div><div><div class="nm">Grace Naidoo</div><div class="sm">Pianist and vocal coach</div><div class="sm"><b style="color:var(--gold)">★ 4.9</b> · 2 skills · Durban</div></div></div>
+          <div class="card"><div class="av"><span>BK</span></div><div><div class="nm">DJ Bongani Khumalo</div><div class="sm">Amapiano DJ and producer</div><div class="sm"><b style="color:var(--gold)">★ 4.7</b> · 2 skills · Joburg</div></div></div>
+        </div>
+        <div class="tabs"><i>Home</i><i class="on">Search</i><i>Chat</i><i>Profile</i></div>
+      </div></div><figcaption><b>5. Discover</b>Search by skill, filter by category.</figcaption></figure>
+
+      <!-- 6 Provider profile -->
+      <figure class="shot"><div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="bar">‹ Profile</div>
+        <div class="bd">
+          <div class="card"><div class="av lg" style="width:40px;height:40px"><span style="font-size:13px">KS</span></div><div><div class="nm">Kagiso Sithole</div><div class="sm">Soweto · 4.9 (6 reviews)</div></div><span class="chip" style="margin-left:auto;color:var(--gold);border-color:var(--gold)">Share</span></div>
+          <div class="card" style="display:block;border-left:3px solid var(--gold)"><div class="nm" style="color:var(--gold)">Guitar</div><div class="sm">Music · Expert · 11y</div><div class="sm" style="color:var(--ink)">Acoustic and electric, chords to solos.</div></div>
+          <div class="btn">Connect &amp; chat</div>
+          <div class="stats"><div><b>7</b>Sessions completed</div><div><b>4.9</b>Average rating</div></div>
+          <div class="sec">Reviews</div>
+          <div class="card" style="display:block"><div style="display:flex;justify-content:space-between"><span class="nm">Tshepo Maseko</span><span style="color:var(--gold)">★★★★★</span></div><div class="sm">Guitar lesson (60 min)</div><div class="sm" style="color:var(--ink)">Very patient and professional.</div></div>
+        </div>
+      </div></div><figcaption><b>6. Provider profile</b>Skills, sessions completed and reviews.</figcaption></figure>
+
+      <!-- 7 Chat -->
+      <figure class="shot"><div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="bar">‹ Kagiso Sithole</div>
+        <div style="padding:5px 10px;background:var(--soft);color:var(--goldl);font-size:9.5px">Request sent. You can still chat while they decide.</div>
+        <div style="display:flex;gap:5px;padding:6px 10px;border-bottom:1px solid var(--gline)"><span class="chip on">+ Propose agreement</span><span class="chip" style="color:var(--ink)">Guitar lesson · <b style="color:var(--gold)">Confirmed</b></span></div>
+        <div class="bd msgs" style="justify-content:flex-end">
+          <div class="me">Hi! Do you have time for a lesson this week?</div><span class="tm">10:36</span>
+          <div class="them"><b>Kagiso Sithole</b>Yes, Saturday at 10. What should we focus on?</div>
+          <div class="me">The basics, I'm a complete beginner.</div><span class="tm">10:43 · Seen</span>
+        </div>
+        <div style="display:flex;gap:6px;padding:8px 10px 14px;border-top:1px solid var(--gline)"><div class="fld ph" style="flex:1;border-radius:99px;border-color:var(--gold)">Type a message…</div><div class="btn" style="width:30px;height:30px;padding:0;border-radius:50%;display:grid;place-items:center">➤</div></div>
+      </div></div><figcaption><b>7. Chat</b>Live messages, read receipts and agreements in one place.</figcaption></figure>
+
+      <!-- 8 Agreement -->
+      <figure class="shot"><div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="bar">‹ Agreement</div>
+        <div class="bd">
+          <div style="display:flex;justify-content:space-between;align-items:center"><div class="ttl" style="color:var(--gold)">Agreement</div><span class="chip" style="color:var(--gold);border-color:var(--gold)">Share</span></div>
+          <div style="font-size:12px;color:var(--ink)">Guitar lesson (60 min)</div>
+          <div class="sm">ZAR 300.00 · 60 min</div>
+          <div class="nm" style="color:var(--gold)">Status: Completed</div>
+          <div class="sm" style="margin-top:8px">Leave a review</div>
+          <div class="stars">★★★★<s>★</s></div>
+          <div class="btn">Submit review</div>
+          <div class="note">Before this: the other person confirmed, then either of you marked it completed. Cancel is possible until then.</div>
+        </div>
+      </div></div><figcaption><b>8. Agreement</b>Price, time and a 5-star review once done.</figcaption></figure>
+
+      <!-- 9 My profile -->
+      <figure class="shot"><div class="phone"><div class="scr">
+        <div class="sb"><span>9:41</span><span>5G</span></div>
+        <div class="bd">
+          <div style="border:1px solid var(--gline);border-radius:12px;overflow:hidden;text-align:center;padding-bottom:8px;background:#141414">
+            <div style="height:38px;background:linear-gradient(135deg,#3a3016,#1e1a0e)"></div>
+            <div class="av lg" style="margin:-29px auto 0"><span>TR</span></div>
+            <div class="nm" style="font-size:13px;margin-top:4px">Thandi Radebe</div><div class="sm">Soweto</div>
+            <div class="stats" style="margin:6px 8px 0"><div><b>4.8</b>Rating</div><div><b>12</b>Reviews</div><div><b>2</b>Skills</div></div>
+          </div>
+          <div class="sec">My skills <span style="margin-left:auto;color:var(--gold);font-size:10px">Add +</span></div>
+          <div class="chips"><span class="chip" style="color:var(--gold);border-color:#5c4a1a;background:var(--soft)">Traditional SA Cooking</span><span class="chip" style="color:var(--gold);border-color:#5c4a1a;background:var(--soft)">Baking</span></div>
+          <div class="sec">Account</div>
+          <div class="menu"><div>Edit profile</div><div>Change password</div><div>Delete account</div></div>
+          <div class="link" style="color:var(--red)">Sign Out</div>
+        </div>
+        <div class="tabs"><i>Home</i><i>Search</i><i>Chat</i><i class="on">Profile</i></div>
+      </div></div><figcaption><b>9. My profile</b>Stats, skills and account security.</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<section class="band sec2">
+  <div class="wrap">
+    <h2>System architecture</h2>
+    <p class="sub">Five parts. The app talks to Firebase only to sign in; everything else goes through our API, which checks the Firebase login on every request before touching the database.</p>
+    <div class="grid2">
+      <figure class="dia">
+        <div class="scroll"><svg viewBox="0 0 760 430" role="img" aria-label="The app signs in with Firebase, then calls the Express API with the Firebase ID token over REST and Socket.IO; the API verifies the token with Firebase Admin, stores data in PostgreSQL and sends verification emails through Brevo.">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+            <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d4af37"/></marker>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+            <marker id="at" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5fb3a8"/></marker>
+          </defs>
+          <g font-family="Inter,sans-serif" font-size="12.5" fill="currentColor">
+            <!-- App -->
+            <rect x="20" y="150" width="170" height="130" rx="16" fill="#1c1a15" stroke="#d4af37" stroke-width="1.5"/>
+            <text x="105" y="184" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="16" fill="#d4af37">Mobile / web app</text>
+            <text x="105" y="206" text-anchor="middle" fill="#a39e8f">Expo · React Native</text>
+            <text x="105" y="226" text-anchor="middle" fill="#a39e8f">expo-router screens</text>
+            <text x="105" y="246" text-anchor="middle" fill="#a39e8f">Socket.IO client</text>
+            <!-- API -->
+            <rect x="300" y="150" width="190" height="130" rx="16" fill="#1c1a15" stroke="#d4af37" stroke-width="1.5"/>
+            <text x="395" y="184" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="16" fill="#d4af37">Express API</text>
+            <text x="395" y="206" text-anchor="middle" fill="#a39e8f">Node · TypeScript</text>
+            <text x="395" y="226" text-anchor="middle" fill="#a39e8f">rate limits · zod checks</text>
+            <text x="395" y="246" text-anchor="middle" fill="#a39e8f">Socket.IO rooms</text>
+            <!-- Firebase -->
+            <rect x="300" y="20" width="190" height="78" rx="14" fill="#101a19" stroke="#5fb3a8" stroke-width="1.3"/>
+            <text x="395" y="52" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="15" fill="#5fb3a8">Firebase Auth</text>
+            <text x="395" y="74" text-anchor="middle" fill="#a39e8f">accounts · passwords · links</text>
+            <!-- DB -->
+            <rect x="580" y="150" width="160" height="130" rx="16" fill="#101a19" stroke="#5fb3a8" stroke-width="1.3"/>
+            <text x="660" y="184" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="15" fill="#5fb3a8">PostgreSQL</text>
+            <text x="660" y="206" text-anchor="middle" fill="#a39e8f">Supabase</text>
+            <text x="660" y="226" text-anchor="middle" fill="#a39e8f">users · skills · chats</text>
+            <text x="660" y="246" text-anchor="middle" fill="#a39e8f">agreements · reviews</text>
+            <!-- Brevo -->
+            <rect x="300" y="340" width="190" height="70" rx="14" fill="#101a19" stroke="#5fb3a8" stroke-width="1.3"/>
+            <text x="395" y="370" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="15" fill="#5fb3a8">Brevo</text>
+            <text x="395" y="391" text-anchor="middle" fill="#a39e8f">sends verification emails</text>
+            <!-- arrows -->
+            <path d="M105 150 V59 H296" fill="none" stroke="#5fb3a8" stroke-width="1.5" marker-end="url(#at)"/>
+            <text x="112" y="118" fill="#5fb3a8">1 sign up / log in</text>
+            <text x="112" y="134" fill="#a39e8f">gets ID token</text>
+            <line x1="192" y1="200" x2="296" y2="200" stroke="#d4af37" stroke-width="2" marker-end="url(#ag)"/>
+            <text x="244" y="192" text-anchor="middle" fill="#d4af37">2 REST + token</text>
+            <line x1="296" y1="240" x2="192" y2="240" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)" marker-start="url(#ar)"/>
+            <text x="244" y="262" text-anchor="middle" fill="#a39e8f">live events</text>
+            <line x1="395" y1="148" x2="395" y2="101" stroke="#5fb3a8" stroke-width="1.5" marker-end="url(#at)"/>
+            <text x="404" y="128" fill="#5fb3a8">3 verify token</text>
+            <line x1="492" y1="215" x2="576" y2="215" stroke="#d4af37" stroke-width="2" marker-end="url(#ag)"/>
+            <text x="534" y="206" text-anchor="middle" fill="#d4af37">4 SQL</text>
+            <line x1="395" y1="282" x2="395" y2="336" stroke="#5fb3a8" stroke-width="1.5" marker-end="url(#at)"/>
+            <text x="404" y="314" fill="#5fb3a8">email via API key</text>
+          </g>
+        </svg></div>
+        <figcaption>Gold paths are ours; teal boxes are outside services. The app never talks to the database or Brevo directly, so every rule lives in one place: the API.</figcaption>
+      </figure>
+      <div class="panel">
+        <h3>What each part owns</h3>
+        <ul>
+          <li><b>App</b> shows the screens, checks passwords and email typos as you type, and keeps you signed in.</li>
+          <li><b>Firebase Auth</b> stores logins and passwords and makes the verification link. It never sees chats or profiles.</li>
+          <li><b>Express API</b> checks every request: valid token, verified email, registered user, then the rules (members only, who may confirm, one review each).</li>
+          <li><b>PostgreSQL</b> holds profiles, skills, connections, messages, agreements and reviews.</li>
+          <li><b>Socket.IO</b> pushes new messages, read receipts and agreement changes, only to members of that chat.</li>
+          <li><b>Brevo</b> delivers the black-and-gold verification email. Firebase's own email is the fallback.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec2">
+  <div class="wrap flows">
+    <div>
+      <h2>Flow 1: sign up and verify email</h2>
+      <p class="sub">Nobody can use the app until they click the link. The server checks the verified flag on every request and on the live connection.</p>
+      <figure class="dia">
+        <div class="scroll"><svg viewBox="0 0 1000 330" style="min-width:820px" role="img" aria-label="Sequence: the app creates the Firebase account, saves the profile through the API, asks the API to send the email; the API gets a link from Firebase and sends it with Brevo; the user clicks it, Firebase marks the email verified and the app moves into Home.">
+          <g font-family="Inter,sans-serif" font-size="12.5" fill="currentColor">
+            <g font-family="Figtree" font-weight="800" font-size="14" text-anchor="middle">
+              <text x="90" y="24" fill="#d4af37">Person</text><text x="270" y="24" fill="#d4af37">App</text><text x="470" y="24" fill="#5fb3a8">Firebase</text><text x="670" y="24" fill="#d4af37">API</text><text x="870" y="24" fill="#5fb3a8">Brevo → inbox</text>
+            </g>
+            <g stroke="#3a3120" stroke-width="1.5"><line x1="90" y1="36" x2="90" y2="318"/><line x1="270" y1="36" x2="270" y2="318"/><line x1="470" y1="36" x2="470" y2="318"/><line x1="670" y1="36" x2="670" y2="318"/><line x1="870" y1="36" x2="870" y2="318"/></g>
+            <g stroke-width="1.6">
+              <line x1="92" y1="60" x2="266" y2="60" stroke="currentColor" marker-end="url(#ar)"/><text x="180" y="53" text-anchor="middle">name, email, strong password</text>
+              <line x1="272" y1="92" x2="466" y2="92" stroke="#5fb3a8" marker-end="url(#at)"/><text x="370" y="85" text-anchor="middle" fill="#5fb3a8">create account</text>
+              <line x1="272" y1="124" x2="666" y2="124" stroke="#d4af37" marker-end="url(#ag)"/><text x="470" y="117" text-anchor="middle" fill="#d4af37">POST /auth/register (save profile)</text>
+              <line x1="272" y1="156" x2="666" y2="156" stroke="#d4af37" marker-end="url(#ag)"/><text x="470" y="149" text-anchor="middle" fill="#d4af37">POST /auth/send-verification</text>
+              <line x1="668" y1="188" x2="474" y2="188" stroke="#5fb3a8" marker-end="url(#at)"/><text x="570" y="181" text-anchor="middle" fill="#5fb3a8">generate link</text>
+              <line x1="672" y1="214" x2="866" y2="214" stroke="#d4af37" marker-end="url(#ag)"/><text x="770" y="207" text-anchor="middle" fill="#d4af37">send email (max 1/min)</text>
+              <path d="M866 246 H94" stroke="currentColor" stroke-dasharray="5 4" fill="none" marker-end="url(#ar)"/><text x="480" y="240" text-anchor="middle" fill="#a39e8f">"Verify my email" lands in the inbox</text>
+              <line x1="92" y1="274" x2="466" y2="274" stroke="#5fb3a8" marker-end="url(#at)"/><text x="280" y="267" text-anchor="middle" fill="#5fb3a8">clicks link → email_verified = true</text>
+              <line x1="268" y1="304" x2="268" y2="304" stroke="none"/>
+              <path d="M272 304 h28" stroke="#d4af37" fill="none"/>
+              <text x="306" y="308" fill="#d4af37">app re-checks every 5 s → opens Home</text>
+            </g>
+          </g>
+        </svg></div>
+        <figcaption>If Brevo isn't set up or the server is down, the app falls back to Firebase's own email, so sign-up never gets stuck. A mistyped address can be removed with "Wrong email? Start again".</figcaption>
+      </figure>
+    </div>
+
+    <div>
+      <h2>Flow 2: from search to a reviewed session</h2>
+      <p class="sub">The service lifecycle. Each gold box is a screen; the agreement moves through four states, and only the other person can confirm a proposal.</p>
+      <figure class="dia">
+        <div class="scroll"><svg viewBox="0 0 1000 300" style="min-width:820px" role="img" aria-label="Search, open profile, connect which creates a pending connection and a chat, chat, propose agreement; the agreement goes Proposed to Confirmed by the other person to Completed, then each person can leave one review that updates the provider's rating. Proposed or Confirmed can be cancelled.">
+          <g font-family="Inter,sans-serif" font-size="12.5" fill="currentColor">
+            <g font-family="Figtree" font-weight="800" font-size="13.5" text-anchor="middle">
+              <rect x="10" y="30" width="130" height="54" rx="12" fill="#1c1a15" stroke="#d4af37"/><text x="75" y="62" fill="#f3f0e6">Search</text>
+              <rect x="180" y="30" width="130" height="54" rx="12" fill="#1c1a15" stroke="#d4af37"/><text x="245" y="62" fill="#f3f0e6">Profile</text>
+              <rect x="350" y="30" width="150" height="54" rx="12" fill="#1c1a15" stroke="#d4af37"/><text x="425" y="62" fill="#f3f0e6">Connect &amp; chat</text>
+              <rect x="540" y="30" width="170" height="54" rx="12" fill="#1c1a15" stroke="#d4af37"/><text x="625" y="62" fill="#f3f0e6">Accept request</text>
+              <rect x="750" y="30" width="230" height="54" rx="12" fill="#1c1a15" stroke="#d4af37"/><text x="865" y="62" fill="#f3f0e6">Propose agreement</text>
+            </g>
+            <g stroke="#d4af37" stroke-width="1.6">
+              <line x1="142" y1="57" x2="176" y2="57" marker-end="url(#ag)"/><line x1="312" y1="57" x2="346" y2="57" marker-end="url(#ag)"/><line x1="502" y1="57" x2="536" y2="57" marker-end="url(#ag)"/><line x1="712" y1="57" x2="746" y2="57" marker-end="url(#ag)"/>
+            </g>
+            <text x="425" y="104" text-anchor="middle" fill="#a39e8f">connection = Pending, chat created</text>
+            <text x="625" y="104" text-anchor="middle" fill="#a39e8f">by the person asked (or decline)</text>
+            <text x="865" y="104" text-anchor="middle" fill="#a39e8f">service, price, duration</text>
+            <path d="M865 86 V150 H806" stroke="#d4af37" stroke-width="1.6" fill="none" marker-end="url(#ag)"/>
+            <!-- state machine -->
+            <g font-family="Figtree" font-weight="800" font-size="14" text-anchor="middle">
+              <rect x="640" y="128" width="160" height="46" rx="23" fill="#2a2410" stroke="#d4af37"/><text x="720" y="156" fill="#f3d98b">Proposed</text>
+              <rect x="420" y="128" width="160" height="46" rx="23" fill="#2a2410" stroke="#d4af37"/><text x="500" y="156" fill="#f3d98b">Confirmed</text>
+              <rect x="200" y="128" width="160" height="46" rx="23" fill="#d4af37"/><text x="280" y="156" fill="#0a0a0a">Completed</text>
+              <rect x="420" y="232" width="160" height="46" rx="23" fill="none" stroke="#f87171" stroke-dasharray="5 4"/><text x="500" y="260" fill="#f87171">Cancelled</text>
+              <rect x="10" y="128" width="150" height="46" rx="12" fill="#1c1a15" stroke="#d4af37"/><text x="85" y="156" fill="#f3f0e6">★ Review</text>
+            </g>
+            <g stroke-width="1.6" fill="none">
+              <line x1="638" y1="151" x2="584" y2="151" stroke="#d4af37" marker-end="url(#ag)"/>
+              <line x1="418" y1="151" x2="364" y2="151" stroke="#d4af37" marker-end="url(#ag)"/>
+              <line x1="198" y1="151" x2="164" y2="151" stroke="#d4af37" marker-end="url(#ag)"/>
+              <path d="M720 176 V255 H584" stroke="#f87171" marker-end="url(#arr)"/>
+              <line x1="500" y1="176" x2="500" y2="228" stroke="#f87171" marker-end="url(#arr)"/>
+            </g>
+            <text x="611" y="195" text-anchor="middle" fill="#a39e8f">other person confirms</text>
+            <text x="391" y="195" text-anchor="middle" fill="#a39e8f">either marks done</text>
+            <text x="730" y="232" fill="#f87171">cancel (either)</text>
+            <text x="85" y="198" text-anchor="middle" fill="#a39e8f">one per person</text>
+            <text x="85" y="216" text-anchor="middle" fill="#a39e8f">→ profile rating</text>
+          </g>
+        </svg></div>
+        <figcaption>Every change is pushed live to both people in the chat. The server refuses skipped steps (Proposed straight to Completed), self-confirmation and second reviews.</figcaption>
+      </figure>
+      <div class="steps">
+        <div class="step"><b>Connect twice?</b>Tapping Connect again, from either side, opens the existing chat.</div>
+        <div class="step"><b>Declined?</b>The chat stays readable but no new messages can be sent.</div>
+        <div class="step"><b>Ratings</b>Average of all reviews received, shown on Home, Search and the profile.</div>
+      </div>
+    </div>
+
+    <div>
+      <h2>Flow 3: what happens on every request</h2>
+      <p class="sub">The checks the API runs before any data is read or changed.</p>
+      <figure class="dia">
+        <div class="scroll"><svg viewBox="0 0 1000 170" style="min-width:820px" role="img" aria-label="Each request passes the rate limit, then token verification, then the verified email check, then the registered user check, then the route's own rules, before the database is touched; each failed check returns its own error.">
+          <g font-family="Inter,sans-serif" font-size="12.5" fill="currentColor" text-anchor="middle">
+            <g font-family="Figtree" font-weight="800" font-size="13.5">
+              <rect x="10" y="30" width="150" height="58" rx="12" fill="#1c1a15" stroke="#d4af37"/><text x="85" y="56" fill="#f3f0e6">Rate limit</text>
+              <rect x="210" y="30" width="150" height="58" rx="12" fill="#1c1a15" stroke="#d4af37"/><text x="285" y="56" fill="#f3f0e6">Valid token?</text>
+              <rect x="410" y="30" width="150" height="58" rx="12" fill="#1c1a15" stroke="#d4af37"/><text x="485" y="56" fill="#f3f0e6">Email verified?</text>
+              <rect x="610" y="30" width="150" height="58" rx="12" fill="#1c1a15" stroke="#d4af37"/><text x="685" y="56" fill="#f3f0e6">Registered?</text>
+              <rect x="810" y="30" width="180" height="58" rx="12" fill="#d4af37"/><text x="900" y="56" fill="#0a0a0a">Route rules → DB</text>
+            </g>
+            <g fill="#a39e8f"><text x="85" y="76">120/min, 10 sign-ups/15 min</text><text x="285" y="76">Firebase Admin</text><text x="485" y="76">email_verified</text><text x="685" y="76">user row exists</text><text x="900" y="76">member? allowed step?</text></g>
+            <g stroke="#d4af37" stroke-width="1.6"><line x1="162" y1="59" x2="206" y2="59" marker-end="url(#ag)"/><line x1="362" y1="59" x2="406" y2="59" marker-end="url(#ag)"/><line x1="562" y1="59" x2="606" y2="59" marker-end="url(#ag)"/><line x1="762" y1="59" x2="806" y2="59" marker-end="url(#ag)"/></g>
+            <g stroke="#f87171" stroke-width="1.4"><line x1="85" y1="90" x2="85" y2="126" marker-end="url(#arr)"/><line x1="285" y1="90" x2="285" y2="126" marker-end="url(#arr)"/><line x1="485" y1="90" x2="485" y2="126" marker-end="url(#arr)"/><line x1="685" y1="90" x2="685" y2="126" marker-end="url(#arr)"/><line x1="900" y1="90" x2="900" y2="126" marker-end="url(#arr)"/></g>
+            <g fill="#f87171" font-weight="600"><text x="85" y="146">429 too many</text><text x="285" y="146">401 invalid token</text><text x="485" y="146">403 verify email</text><text x="685" y="146">401 finish sign-up</text><text x="900" y="146">400 / 403 / 404 / 409</text></g>
+          </g>
+        </svg></div>
+        <figcaption>"Finish sign-up" is handled by the app automatically: if the profile is missing after verification, it is created on first login.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">Mockups use sample names from the demo data. Built with Expo, Express, PostgreSQL (Supabase), Firebase Auth, Socket.IO and Brevo.</div>
+</footer>
