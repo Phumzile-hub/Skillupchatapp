@@ -42,7 +42,7 @@ export default function VerifyEmail() {
     return () => { sub.remove(); clearInterval(timer); };
   }, []);
 
-  if (user) return <Redirect href="/(tabs)" />;
+  if (user) return <Redirect href="/home" />;
   if (!needsVerification) return <Redirect href="/" />;
 
   const typoFix = pendingEmail ? suggestEmailFix(pendingEmail) : null;
@@ -51,7 +51,7 @@ export default function VerifyEmail() {
     setBusy('check'); setStatus(null);
     try {
       const ok = await checkVerified();
-      if (ok) router.replace('/(tabs)');
+      if (ok) router.replace('/home');
       else setStatus({ kind: 'error', text: 'Not verified yet. Open the link in the email, then tap this button again.' });
     } catch (e: any) {
       setStatus({ kind: 'error', text: friendlyAuthError(e) });
