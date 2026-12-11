@@ -26,7 +26,7 @@ export default function Login() {
     setBusy(true);
     try {
       const inApp = await login(email.trim(), password);
-      router.replace(inApp ? '/(tabs)' : '/verify-email');
+      router.replace(inApp ? '/home' : '/verify-email');
     } catch (e: any) {
       setError(friendlyAuthError(e));
     } finally {

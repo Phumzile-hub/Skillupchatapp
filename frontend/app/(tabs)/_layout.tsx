@@ -17,7 +17,8 @@ export default function TabsLayout() {
   const { user, loading } = useAuth();
 
   // Signed out (or session expired): back to the start screen.
-  if (!loading && !user) return <Redirect href="/" />;
+  if (loading) return null; // the splash covers this moment
+  if (!user) return <Redirect href="/" />;
 
   return (
     <Tabs
@@ -37,7 +38,7 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: ({ color, focused }) => <TabIcon name="home" color={color} focused={focused} /> }} />
+      <Tabs.Screen name="home" options={{ title: 'Home', tabBarIcon: ({ color, focused }) => <TabIcon name="home" color={color} focused={focused} /> }} />
       <Tabs.Screen name="discover" options={{ title: 'Search', tabBarIcon: ({ color, focused }) => <TabIcon name="search" color={color} focused={focused} /> }} />
       <Tabs.Screen name="chats" options={{ title: 'Chat', tabBarIcon: ({ color, focused }) => <TabIcon name="chatbubbles" color={color} focused={focused} /> }} />
       <Tabs.Screen name="profile" options={{ title: 'Profile', tabBarIcon: ({ color, focused }) => <TabIcon name="person" color={color} focused={focused} /> }} />

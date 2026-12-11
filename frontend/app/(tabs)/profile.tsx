@@ -21,16 +21,16 @@ export default function Profile() {
   // This will re-fetch skills every time you navigate to this screen
   useFocusEffect(
     useCallback(() => {
+      // Signed out (e.g. just tapped Log out): nothing to load.
+      if (!user) return;
       const loadSkills = async () => {
         try {
           const data = await api.getMySkills();
           setSkills(data as any[]);
-          if (user) {
-            const pub: any = await api.getPublicProfile(user.user_id);
-            setRating({ avg: Number(pub.averageRating ?? 0), count: Number(pub.reviewCount ?? 0) });
-          }
+          const pub: any = await api.getPublicProfile(user.user_id);
+          setRating({ avg: Number(pub.averageRating ?? 0), count: Number(pub.reviewCount ?? 0) });
         } catch (e) {
-          console.error(e);
+          console.warn('Could not load profile skills', e);
         } finally {
           setLoading(false);
         }

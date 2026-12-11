@@ -35,7 +35,7 @@ export default function Onboarding() {
   if (loading) {
     return <LuxeBackground style={{ justifyContent: 'center' }}><ActivityIndicator size="large" color={colors.gold} /></LuxeBackground>;
   }
-  if (user) return <Redirect href="/(tabs)" />;
+  if (user) return <Redirect href="/home" />;
   if (needsVerification) return <Redirect href="/verify-email" />;
 
   return (
